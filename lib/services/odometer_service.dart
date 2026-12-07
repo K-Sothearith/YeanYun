@@ -67,7 +67,9 @@ class OdometerService {
     if (value < 0) throw ArgumentError('$name must not be negative.');
   }
 
-  void _requireUnique<T>(Map<String, T> store, String id) {
-    if (store.containsKey(id)) throw StateError('ID already exists: $id');
+  void _requireUnique(Map<String, Object?> store, String id) {
+  if (store.containsKey(id)) {
+    throw StateError('ID already exists: $id');
   }
+}
 }

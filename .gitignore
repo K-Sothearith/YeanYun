@@ -49,3 +49,4 @@ app.*.map.json
 
 # Documents and resources for documentation & development
 Assets/
+docs/

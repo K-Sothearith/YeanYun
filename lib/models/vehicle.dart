@@ -9,9 +9,7 @@ class Vehicle {
   final DateTime _addedAt;
   final bool _isArchived;
   final ElectricVehicleSubtype? _subtype;
-  final String? _make;
   final String? _model;
-  final int? _year;
   final String? _notes;
 
   Vehicle({
@@ -21,9 +19,7 @@ class Vehicle {
     required DateTime addedAt,
     this._isArchived = false,
     this._subtype,
-    this._make,
     this._model,
-    this._year,
     this._notes,
   }) : _addedAt = addedAt.toUtc();
 
@@ -33,8 +29,6 @@ class Vehicle {
   DateTime get addedAt => _addedAt;
   bool get isArchived => _isArchived;
   ElectricVehicleSubtype? get subtype => _subtype;
-  String? get make => _make;
   String? get model => _model;
-  int? get year => _year;
   String? get notes => _notes;
 }

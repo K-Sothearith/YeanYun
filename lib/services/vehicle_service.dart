@@ -30,9 +30,7 @@ class VehicleService {
       addedAt: current.addedAt,
       isArchived: current.isArchived,
       subtype: input.subtype,
-      make: input.make,
       model: input.model,
-      year: input.year,
       notes: input.notes,
     );
     _vehicles[id] = updated;
@@ -56,9 +54,7 @@ class VehicleService {
       addedAt: v.addedAt,
       isArchived: archived,
       subtype: v.subtype,
-      make: v.make,
       model: v.model,
-      year: v.year,
       notes: v.notes,
     );
     _vehicles[id] = updated;
@@ -69,9 +65,6 @@ class VehicleService {
     _requireNonblank(v.id, 'id');
     _requireNonblank(v.name, 'name');
     _validateVehicleType(v.type, v.subtype);
-    if (v.year != null && v.year! <= 0) {
-      throw ArgumentError('Year must be positive.');
-    }
   }
 
   void _requireNonblank(String value, String name) {

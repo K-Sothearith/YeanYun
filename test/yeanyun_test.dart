@@ -16,7 +16,6 @@ Vehicle vehicle({
   type: type,
   addedAt: epoch,
   subtype: subtype,
-  year: year,
 );
 
 OdometerReading reading(
@@ -86,7 +85,7 @@ void main() {
   });
 
   group('Technical verification', () {
-    test('T1: rejects invalid input and duplicate IDs without saving', () {
+    test('Rejects invalid input and duplicate IDs without saving', () {
       expect(
         () => app.vehicles.addVehicle(vehicle(id: 'bad', name: ' ')),
         throwsArgumentError,
@@ -100,7 +99,7 @@ void main() {
       expect(app.maintenance.getPlans('v1'), isEmpty);
     });
 
-    test('T2: mileage must stay within chronological boundaries', () {
+    test('Mileage must stay within chronological boundaries', () {
       app.odometer.addReading(reading('first', 0, 10000));
       app.odometer.addReading(reading('latest', 2, 12000));
       expect(
@@ -112,7 +111,7 @@ void main() {
       expect(app.odometer.getCurrentOdometer('v1')!.id, 'latest');
     });
 
-    test('T3: failed completion leaves the plan and history unchanged', () {
+    test('Failed completion leaves the plan and history unchanged', () {
       final original = app.maintenance.createPlan(plan());
       expect(
         () => app.maintenance.recordCompletion(
@@ -138,7 +137,7 @@ void main() {
   });
 
   group('Real-world use cases', () {
-    test('U1: archive a vehicle and restore it with its history', () {
+    test('Archive a vehicle and restore it with its history', () {
       app.odometer.addReading(reading('r1', 0, 10000));
       app.maintenance.addUnscheduledService(record(), now: now);
       app.vehicles.archiveVehicle('v1');
@@ -151,7 +150,7 @@ void main() {
     });
 
     test(
-      'U2: oil change becomes due by distance or time, whichever comes first',
+      'Oil change becomes due by distance or time, whichever comes first',
       () {
         final oilPlan = app.maintenance.createPlan(plan(intervalDays: 90));
         expect(
@@ -182,7 +181,7 @@ void main() {
     );
 
     test(
-      'U3: completing an oil change saves history and advances the schedule',
+      'Completing an oil change saves history and advances the schedule',
       () {
         app.odometer.addReading(reading('baseline', 0, 10000));
         final original = app.maintenance.createPlan(plan(intervalDays: 90));
@@ -209,7 +208,7 @@ void main() {
       },
     );
 
-    test('U4: total paid and free services separately for each vehicle', () {
+    test('Total paid and free services separately for each vehicle', () {
       app.vehicles.addVehicle(vehicle(id: 'v2', name: 'Second car'));
       app.maintenance.addUnscheduledService(
         record(id: 'inspection', costMinorUnits: 0),
